@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Thiệp 20/10 — Tặng bạn</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#fff7fb;
+      --accent:#e75480;
+      --accent-dark:#c03f67;
+      --muted:#6b6b6b;
+      --heart:#ff6ea6;
+      --gold:#ffcf5c;
+      --card-radius:18px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: radial-gradient(circle at 10% 10%, #fff0f4 0%, var(--bg) 25%, #f9f6ff 100%);
+      color:#222;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
+    }
+
+    .wrap{
+      width:100%;
+      max-width:1100px;
+      display:grid;
+      grid-template-columns:1fr 420px;
+      gap:28px;
+      align-items:stretch;
+    }
+
+    /* HERO / LEFT */
+    .hero{
+      background: linear-gradient(180deg, rgba(231,84,128,0.06), rgba(240,240,255,0.02));
+      padding:30px;
+      border-radius:var(--card-radius);
+      box-shadow: 0 10px 30px rgba(120,80,120,0.08);
+      display:flex;
+      flex-direction:column;
+      position:relative;
+      overflow:visible;
+    }
+
+    .logo{
+      display:inline-flex;
+      gap:10px;
+      align-items:center;
+      margin-bottom:16px;
+    }
+    .logo .dot{
+      width:44px;height:44px;border-radius:10px;
+      background:linear-gradient(135deg,var(--accent),var(--accent-dark));
+      display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-family:Playfair Display;
+      box-shadow:0 6px 18px rgba(199,60,100,0.18);
+      transform:rotate(-10deg);
+    }
+    .logo span{font-weight:600;color:var(--muted)}
+
+    h1{
+      margin:6px 0 12px;
+      font-family:'Playfair Display';
+      font-size:44px;
+      line-height:1.02;
+      color:var(--accent-dark);
+      display:flex;align-items:center;gap:12px;
+    }
+    .sub{
+      color:#3b3b3b;
+      font-size:16px;
+      margin-bottom:18px;
+    }
+
+    .heart {
+      width:36px;height:36px;
+      display:inline-flex;align-items:center;justify-content:center;
+      background:linear-gradient(180deg,var(--heart),var(--accent));
+      color:white;border-radius:9px;
+      box-shadow:0 8px 18px rgba(231,84,128,0.12);
+      transform:rotate(-12deg);
+      font-size:18px;
+    }
+
+    .flowers{
+      display:flex;
+      gap:12px;
+      margin:14px 0 18px;
+      flex-wrap:wrap;
+    }
+
+    .flower{
+      width:68px;height:68px;border-radius:12px;background:linear-gradient(180deg,#fff 0%,rgba(255,255,255,0.35) 10%);
+      display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(200,80,120,0.08);
+      position:relative; overflow:visible;
+    }
+    .petal{
+      position:absolute;
+      width:36px;height:36px;border-radius:50%;
+      background:linear-gradient(180deg,var(--gold),#ffd86b);
+      transform-origin:center;
+      top:16px; left:16px;
+      box-shadow:0 4px 12px rgba(0,0,0,0.08);
+    }
+    .petal.p1{ transform:translate(-10px,-18px); }
+    .petal.p2{ transform:translate(18px,-8px); }
+    .petal.p3{ transform:translate(18px,12px); }
+    .petal.p4{ transform:translate(-10px,28px); }
+    .center{
+      width:18px;height:18px;background:var(--accent-dark);border-radius:50%;position:relative;z-index:2;
+      box-shadow:0 4px 10px rgba(199,60,100,0.16);
+    }
+
+    .desc{
+      font-size:15px;color:var(--muted);margin-bottom:18px;
+    }
+
+    .form-row{display:flex;gap:12px;flex-wrap:wrap}
+    label.small{display:block;font-size:13px;color:var(--muted);margin-top:8px}
+
+    textarea, input[type="text"]{
+      width:100%;
+      padding:10px 12px;
+      border-radius:12px;
+      border:1px solid rgba(120,120,120,0.08);
+      font-size:14px;
+      margin-top:6px;
+      resize:vertical;
+      font-family:inherit;
+      background: linear-gradient(180deg,#fff,#fffdfb);
+    }
+
+    .btns{
+      display:flex;gap:12px;flex-wrap:wrap;margin-top:12px;
+    }
+    .btn{
+      padding:12px 16px;border-radius:12px;border:0;cursor:pointer;font-weight:700;
+      box-shadow: 0 6px 16px rgba(120,80,120,0.06);
+      transition:transform .14s ease, box-shadow .14s ease;
+    }
+    .btn:active{transform:translateY(1px)}
+    .btn.primary{
+      background:linear-gradient(90deg,var(--accent),var(--accent-dark));color:white;
+    }
+    .btn.ghost{
+      background:transparent;border:2px solid rgba(199,60,100,0.08);color:var(--accent-dark);
+    }
+
+    /* RIGHT PANEL CARD */
+    .panel{
+      background:linear-gradient(180deg,#ffffff, #fff);
+      border-radius:var(--card-radius);padding:18px;display:flex;flex-direction:column;gap:12px;
+      box-shadow: 0 10px 30px rgba(80,60,80,0.04);
+      align-items:center;
+    }
+    .card{
+      width:100%;
+      max-width:360px;
+      aspect-ratio:4/5;
+      border-radius:16px;
+      background:linear-gradient(180deg,#fff, #fff9fb);
+      padding:18px;
+      box-shadow: 0 8px 22px rgba(199,60,100,0.06);
+      display:flex;flex-direction:column;justify-content:space-between;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .card h2{
+      margin:0;font-family:'Playfair Display';font-size:22px;color:var(--accent-dark);
+      display:flex;align-items:center;gap:8px;
+    }
+    .card p{margin:0;color:var(--muted);font-size:14px}
+    .tofrom{text-align:center;font-size:14px;color:var(--muted);margin-top:6px}
+
+    /* confetti canvas overlay */
+    .confetti {
+      position:absolute; inset:0; width:100%; height:100%; pointer-events:none;
+    }
+
+    .small-actions{display:flex;gap:8px;justify-content:center;margin-top:12px}
+
+    /* hearts floating (global) */
+    .heart-fly{
+      position:fixed;
+      font-size:20px;
+      pointer-events:none;
+      transform-origin:center;
+      text-shadow: 0 4px 10px rgba(255,100,160,0.2);
+    }
+
+    /* utility */
+    .muted { color:var(--muted); font-size:13px; }
+    .center { text-align:center }
+
+    @media (max-width:920px){
+      .wrap{grid-template-columns:1fr; max-width:720px}
+      h1{font-size:36px}
+      .card{margin:0 auto}
+    }
+
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="logo">
+        <div class="dot">❤</div>
+        <span>Ngày tớ lấy hết can đảm để nói</span>
+      </div>
+
+      <h1 id="heroTitle"><span class="heart">❤</span> Gửi cậu người con gái mà tớ thầm thích</h1>
+      <div class="sub">Dành tặng những đóa hoa xinh đẹp nhất cho cả thế giới của tớ 🌸</div>
+
+      <div class="flowers" aria-hidden="false">
+        <div class="flower" title="Hoa 1">
+          <div class="petal p1"></div><div class="petal p2"></div><div class="petal p3"></div><div class="petal p4"></div><div class="center"></div>
+        </div>
+
+        <div class="flower" style="background:linear-gradient(180deg,#fff9f0,#fff7fb);" title="Hoa 2">
+          <div class="petal p1" style="background:linear-gradient(180deg,#ffe2d9,#ffb8a8)"></div>
+          <div class="petal p2" style="background:linear-gradient(180deg,#ffe2d9,#ffb8a8)"></div>
+          <div class="petal p3" style="background:linear-gradient(180deg,#ffe2d9,#ffb8a8)"></div>
+          <div class="petal p4" style="background:linear-gradient(180deg,#ffe2d9,#ffb8a8)"></div>
+          <div class="center" style="background:var(--accent)"></div>
+        </div>
+      </div>
+
+      <div class="desc">Một chút ngọt ngào, một chút sến súa — vì hôm nay là ngày dành riêng cho cậu 💖</div>
+
+      <div style="margin-bottom:6px">
+        <label for="message" style="display:block;font-size:13px;color:var(--muted);margin-bottom:6px">Lời chúc của bạn</label>
+        <textarea id="message" rows="3">Chúc cậu có một ngày 20/10 thật vui và nhiều niềm vui nhỏ bé đáng nhớ nhé 🌸</textarea>
+
+        <div class="form-row">
+          <div style="flex:1">
+            <label class="small" for="toInput">Người nhận</label>
+            <input type="text" id="toInput" placeholder="Tên người nhận (để trống nếu muốn tự nhập sau)">
+          </div>
+          <div style="flex:1">
+            <label class="small" for="fromInput">Người gửi</label>
+            <input type="text" id="fromInput" placeholder="Tên người gửi (ví dụ: Thành)">
+          </div>
+        </div>
+      </div>
+
+      <div class="btns">
+    <button class="btn primary" id="downloadBtn">Tải về thiệp (PNG)</button>
+        <button class="btn ghost" id="randomBtn">Lời chúc khác 💞</button>
+      </div>
+    </section>
+
+    <aside class="panel" aria-labelledby="panelTitle">
+      <div class="card" id="card">
+        <div style="display:flex;gap:10px;align-items:center;">
+          <svg width="56" height="56" viewBox="0 0 24 24" aria-hidden="true">
+            <defs>
+              <linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="#ffb3c6"/><stop offset="1" stop-color="#e75480"/></linearGradient>
+            </defs>
+            <path fill="url(#lg)" d="M12 2C10 6 4 7 4 11c0 5 8 11 8 11s8-6 8-11c0-4-6-5-8-9z"/>
+          </svg>
+          <div>
+            <div style="font-size:12px;color:var(--muted)">Gửi cậu</div>
+            <div style="font-weight:700;font-size:18px;color:var(--accent-dark)"> người con gái đặc biệt 💌</div>
+          </div>
+        </div>
+
+        <div class="greeting" style="margin-top:6px">
+          <h2 id="cardTitle"> <span style="color:var(--heart)">❤</span></h2>
+          <p id="cardMessage">Chúc cậu có một ngày 20/10 thật vui và nhiều niềm vui nhỏ bé đáng nhớ nhé 🌸</p>
+        </div>
+
+        <div class="tofrom">
+          Gửi đến: <strong id="toName">Người nhận</strong><br>
+          — từ <strong id="fromName">Người gửi</strong>
+        </div>
+
+        <canvas class="confetti" id="confettiCanvas" aria-hidden="true"></canvas>
+      </div>
+
+      <div class="small-actions" aria-hidden="false">
+        <button class="btn" id="printBtn">In / Print</button>
+        <button class="btn" id="downloadCardSmall">Tải PNG (nhỏ)</button>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    // Elements
+    const messageEl = document.getElementById('message');
+    const cardMessage = document.getElementById('cardMessage');
+    const downloadBtn = document.getElementById('downloadBtn');
+    const randomBtn = document.getElementById('randomBtn');
+    const printBtn = document.getElementById('printBtn');
+    const downloadCardSmall = document.getElementById('downloadCardSmall');
+    const card = document.getElementById('card');
+    const fromNameEl = document.getElementById('fromName');
+    const toNameEl = document.getElementById('toName');
+    const toInput = document.getElementById('toInput');
+    const fromInput = document.getElementById('fromInput');
+
+    // LocalStorage keys
+    const LS_TO = 'thiep_to_v2010';
+    const LS_FROM = 'thiep_from_v2010';
+    const LS_MSG = 'thiep_msg_v2010';
+
+    // Some wishes
+    const wishes = [
+      " Gửi cậu người con gái mà tớ đã thương thầm suốt thời gian qua. Tớ đã rất sợ để nói ra điều này vì tớ sợ mất cậu và mất luôn cả tư cách làm bạn với cậu. Nhưng hôm nay tớ đã lấy hết dũng khí để nói ra điều này cậu làm người yêu tớ nhé  🌸"
+    ];
+
+    // Initialise: load saved names and message
+    function loadSaved() {
+      const sTo = localStorage.getItem(LS_TO);
+      const sFrom = localStorage.getItem(LS_FROM);
+      const sMsg = localStorage.getItem(LS_MSG);
+      if (sTo) { toInput.value = sTo; toNameEl.textContent = sTo; }
+      if (sFrom) { fromInput.value = sFrom; fromNameEl.textContent = sFrom; }
+      if (sMsg) { messageEl.value = sMsg; cardMessage.textContent = sMsg; }
+    }
+    loadSaved();
+
+    // Update card when message changes
+    messageEl.addEventListener('input', e => {
+      const v = e.target.value.trim();
+      cardMessage.textContent = v || wishes[0];
+      // auto save
+      localStorage.setItem(LS_MSG, e.target.value);
+    });
+
+    // Save names on input
+    toInput.addEventListener('input', e => {
+      const v = e.target.value.trim();
+      localStorage.setItem(LS_TO, v);
+      toNameEl.textContent = v || 'Người nhận';
+    });
+    fromInput.addEventListener('input', e => {
+      const v = e.target.value.trim();
+      localStorage.setItem(LS_FROM, v);
+      fromNameEl.textContent = v || 'Người gửi';
+    });
+
+    // Random wish
+    randomBtn.addEventListener('click', () => {
+      const pick = wishes[Math.floor(Math.random() * wishes.length)];
+      messageEl.value = pick;
+      messageEl.dispatchEvent(new Event('input'));
+    });
+
+    // Print
+    printBtn.addEventListener('click', () => window.print());
+
+    // Download (serialize card to SVG then PNG)
+    function downloadCard(scale = 2, filename = 'thiep-20-10.png') {
+      // Clone card and inline styles
+      const cardClone = card.cloneNode(true);
+      // remove canvas from clone to avoid issues
+      const conf = cardClone.querySelector('.confetti');
+      if (conf) conf.remove();
+
+      // We will wrap the cloned HTML in a foreignObject inside an SVG
+      const wrapper = document.createElement('div');
+      wrapper.style.fontFamily = 'Inter, Arial, sans-serif';
+      wrapper.style.padding = '0';
+      wrapper.style.margin = '0';
+      wrapper.appendChild(cardClone);
+
+      // Serialize
+      const html = wrapper.innerHTML;
+      const svg = `
+        <svg xmlns='http://www.w3.org/2000/svg' width='800' height='1000'>
+          <foreignObject width='100%' height='100%'>
+            <div xmlns='http://www.w3.org/1999/xhtml' style='font-family: Inter, Arial, sans-serif; font-size:14px;'>
+              ${html}
+            </div>
+          </foreignObject>
+        </svg>
+      `;
+      const blob = new Blob([svg], {type: 'image/svg+xml;charset=utf-8'});
+      const url = URL.createObjectURL(blob);
+      const img = new Image();
+      img.onload = function() {
+        const canvas = document.createElement('canvas');
+        canvas.width = img.width * scale;
+        canvas.height = img.height * scale;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0,0,canvas.width,canvas.height);
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        URL.revokeObjectURL(url);
+        canvas.toBlob(function(blobOut) {
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(blobOut);
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+        }, 'image/png');
+      };
+      img.onerror = function() {
+        alert('Không thể tạo ảnh. Vui lòng thử lại hoặc dùng tính năng in (Print).');
+      };
+      img.src = url;
+    }
+
+    downloadBtn.addEventListener('click', () => {
+      const toName = toInput.value.trim() || prompt('Tên người nhận:', toNameEl.textContent) || toNameEl.textContent;
+      const fromName = fromInput.value.trim() || prompt('Tên người gửi:', fromNameEl.textContent) || fromNameEl.textContent;
+      toInput.value = toName; fromInput.value = fromName;
+      localStorage.setItem(LS_TO, toName); localStorage.setItem(LS_FROM, fromName);
+      downloadCard(2, 'thiep-20-10.png');
+    });
+
+    downloadCardSmall.addEventListener('click', () => {
+      const toName = toInput.value.trim() || prompt('Tên người nhận:', toNameEl.textContent) || toNameEl.textContent;
+      const fromName = fromInput.value.trim() || prompt('Tên người gửi:', fromNameEl.textContent) || fromNameEl.textContent;
+      toInput.value = toName; fromInput.value = fromName;
+      localStorage.setItem(LS_TO, toName); localStorage.setItem(LS_FROM, fromName);
+      downloadCard(1, 'thiep-20-10-small.png');
+    });
+
+    // ------------------- Confetti-heart animation -------------------
+    (function confettiHearts(){
+      const canvas = document.getElementById('confettiCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let W = canvas.width = card.clientWidth;
+      let H = canvas.height = card.clientHeight;
+      let hearts = [];
+
+      function rand(min,max){ return min + Math.random() * (max - min); }
+
+      function makeHeart() {
+        return {
+          x: Math.random()*W,
+          y: Math.random()*-H*0.8,
+          size: rand(6, 14),
+          vx: rand(-0.6, 0.6),
+          vy: rand(0.6, 2),
+          rot: rand(0, Math.PI*2),
+          vrot: rand(-0.03, 0.03),
+          color: ['#ffb3c6','#ffd86b','#f7a1c0','#e75480'][Math.floor(Math.random()*4)]
+        };
+      }
+      function resize(){
+        W = canvas.width = card.clientWidth;
+        H = canvas.height = card.clientHeight;
+      }
+      function init(){
+        hearts = [];
+        for(let i=0;i<32;i++) hearts.push(makeHeart());
+      }
+      function drawHeart(ctx,x,y,size,color,rot){
+        ctx.save();
+        ctx.translate(x,y);
+        ctx.rotate(rot);
+        ctx.scale(size/20, size/20);
+        ctx.beginPath();
+        ctx.moveTo(0, -7);
+        ctx.bezierCurveTo(12, -25, 35, -5, 0, 20);
+        ctx.bezierCurveTo(-35, -5, -12, -25, 0, -7);
+        ctx.closePath();
+        ctx.fillStyle = color;
+        ctx.fill();
+        ctx.restore();
+      }
+      function update(){
+        for(const h of hearts){
+          h.y += h.vy;
+          h.x += h.vx + Math.sin(h.y/30)*0.3;
+          h.rot += h.vrot;
+          if(h.y > H + 20){
+            h.x = Math.random()*W;
+            h.y = -10 - Math.random()*H;
+            h.vy = rand(0.6, 2);
+            h.vx = rand(-0.6, 0.6);
+            h.size = rand(6,14);
+            h.color = ['#ffb3c6','#ffd86b','#f7a1c0','#e75480'][Math.floor(Math.random()*4)];
+          }
+        }
+      }
+      function draw(){
+        ctx.clearRect(0,0,W,H);
+        for(const h of hearts){
+          drawHeart(ctx, h.x, h.y, h.size, h.color, h.rot);
+        }
+      }
+      function loop(){
+        update();
+        draw();
+        requestAnimationFrame(loop);
+      }
+      window.addEventListener('resize', resize);
+      resize(); init(); loop();
+    })();
+
+    // ------------------- Floating hearts on page (background) -------------------
+    function spawnFloatingHeart() {
+      const el = document.createElement('div');
+      el.className = 'heart-fly';
+      el.textContent = ['❤','💗','💕','💝'][Math.floor(Math.random()*4)];
+      const size = 14 + Math.random()*18;
+      el.style.fontSize = size + 'px';
+      el.style.left = (10 + Math.random()*80) + '%';
+      el.style.bottom = '-20px';
+      document.body.appendChild(el);
+      const dur = 3500 + Math.random()*2200;
+      el.animate([
+        { transform: `translateY(0) scale(0.8)`, opacity:1 },
+        { transform: `translateY(-420px) scale(1.6)`, opacity:0 }
+      ], { duration: dur, easing:'cubic-bezier(.2,.8,.2,1)'});
+      setTimeout(()=> el.remove(), dur+20);
+    }
+    setInterval(spawnFloatingHeart, 900);
+
+    // ------------------- Little celebratory fireworks when download or random -------------------
+    function smallFireworksBurst() {
+      // create colored divs that expand and fade
+      for(let i=0;i<20;i++){
+        const d = document.createElement('div');
+        d.style.position = 'fixed';
+        d.style.left = (40 + Math.random()*20) + '%';
+        d.style.top = (25 + Math.random()*30) + '%';
+        d.style.width = '8px';
+        d.style.height = '8px';
+        d.style.borderRadius = '50%';
+        d.style.background = ['#ff99c9','#ff66a3','#ffc3e3','#ff4d88'][Math.floor(Math.random()*4)];
+        d.style.zIndex = 9999;
+        d.style.pointerEvents = 'none';
+        document.body.appendChild(d);
+        // animate
+        const dx = (Math.random()*300 - 150);
+        const dy = (Math.random()*200 - 100);
+        d.animate([
+          { transform:'translate(0,0) scale(1)', opacity:1 },
+          { transform:`translate(${dx}px, ${dy}px) scale(0.2)`, opacity:0 }
+        ], { duration: 700 + Math.random()*600, easing:'cubic-bezier(.2,.8,.2,1)'});
+        setTimeout(()=> d.remove(), 1400);
+      }
+    }
+
+    randomBtn.addEventListener('click', () => {
+      smallFireworksBurst();
+    });
+
+    downloadBtn.addEventListener('click', () => {
+      smallFireworksBurst();
+    });
+
+    // initial content
+    document.addEventListener('DOMContentLoaded', () => {
+      // Set initial card text
+      cardMessage.textContent = messageEl.value.trim() || wishes[0];
+      // load saved names/messages done earlier
+    });
+
+    // convenience: save inputs on blur too (in case user closes)
+    toInput.addEventListener('blur', () => localStorage.setItem(LS_TO, toInput.value.trim()));
+    fromInput.addEventListener('blur', () => localStorage.setItem(LS_FROM, fromInput.value.trim()));
+    messageEl.addEventListener('blur', () => localStorage.setItem(LS_MSG, messageEl.value));
+
+  </script>
+</body>
+</html>
